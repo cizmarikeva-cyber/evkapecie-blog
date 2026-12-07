@@ -21,7 +21,7 @@ const GALERIE = [
   { src: galMedovnikove, alt: 'Medovníkové kuličky' },
 ];
 import {
-  GOOGLE_FORM, MAX_KRABIC, PREVZETI, PLATBA, OBJEDNAVKY_DO, KAPACITA_SHEET,
+  GOOGLE_FORM, MAX_KRABIC, PREVZETI, PLATBA, OBJEDNAVKY_DO, OBJEDNAVKY_UKONCENE, KAPACITA_SHEET,
   TERMINY_VYZDVIHNUTIE, TERMIN_ROZVOZ, OBSAZENO, ROZVOZ_POZNAMKA, KRABICE, DRUHY, ALERGENY, UPOZORNENI, VYZDVIHNUTIE,
 } from '../data/cukrovi.js';
 
@@ -81,6 +81,11 @@ const ogObrazok = await getImage({ src: heroImg, width: 1200, height: 630, fit: 
 
   <main class="ck-page">
 
+    <!-- PRÍJEM OBJEDNÁVOK UKONČENÝ: pruh hore (prepínač OBJEDNAVKY_UKONCENE v data/cukrovi.js, Eva 7. 12. 2026) -->
+    {OBJEDNAVKY_UKONCENE && (
+      <div class="ck-ukoncene-pruh">Příjem objednávek na vánoční cukroví je <strong>ukončen</strong>. Děkuji za všechny objednávky!</div>
+    )}
+
     <!-- HERO (na mobile z neho ostáva len nadpis h1, potom hneď krabičky) -->
     <section class="container ck-hero">
       <div>
@@ -94,7 +99,7 @@ const ogObrazok = await getImage({ src: heroImg, width: 1200, height: 630, fit: 
           Moc se těším, až ho upeču i pro vás!
         </p>
         <div class="ck-cta ck-len-pc">
-          <a class="btn btn-primary btn-large" href={ORDER_URL} {...orderAttrs}>Objednat cukroví</a>
+          {!OBJEDNAVKY_UKONCENE && <a class="btn btn-primary btn-large" href={ORDER_URL} {...orderAttrs}>Objednat cukroví</a>}
           <a class="btn btn-secondary btn-large" href="#krabicky">Prohlédnout krabičky</a>
         </div>
       </div>
@@ -114,8 +119,15 @@ const ogObrazok = await getImage({ src: heroImg, width: 1200, height: 630, fit: 
 
     <!-- KRABIČKY -->
     <section class="container ck-section ck-sec-krabicky" id="krabicky">
-      <div class="eyebrow"><span class="ck-len-pc">Vánoční krabičky</span><span class="ck-len-mobil">Vyberte si velikost</span></div>
-      <h2 class="ck-h2 ck-len-pc">Vyberte si <em>velikost</em></h2>
+      {/* Pri ukončenom príjme objednávok bez výzvy „Vyberte si velikost“ (Eva, 7. 12. 2026) */}
+      {OBJEDNAVKY_UKONCENE ? (
+        <div class="eyebrow">Vánoční krabičky</div>
+      ) : (
+        <Fragment>
+          <div class="eyebrow"><span class="ck-len-pc">Vánoční krabičky</span><span class="ck-len-mobil">Vyberte si velikost</span></div>
+          <h2 class="ck-h2 ck-len-pc">Vyberte si <em>velikost</em></h2>
+        </Fragment>
+      )}
       <div class="ck-boxes">
         {KRABICE.map(k => (
           <div class={`ck-box ck-box-${k.id}`}>
@@ -139,9 +151,15 @@ const ogObrazok = await getImage({ src: heroImg, width: 1200, height: 630, fit: 
               <h3 class="ck-box-name">{k.nazov}</h3>
               <div class="ck-box-price">{kc(k.cena)}</div>
               {k.obsah.map(o => <p class="ck-box-obsah" set:html={o} />)}
-              <a class="btn btn-primary" href={ORDER_URL} data-predvolit={k.id === 'velka' ? 'velke' : 'male'} {...orderAttrs}>Objednat</a>
-              <!-- Uzávierka pod tlačidlom ako poznámka pod čiarou, bez roku a bez medzier v dátume (6.12.), aby sa zmestila na 1 riadok (Eva, 27. 11. 2026) -->
-              <p class="ck-box-do">Objednávky přijímám do <strong>{OBJEDNAVKY_DO.replace(/\s*\d{4}$/, '').replace(/\s/g, '')}</strong> nebo do vyprodání.</p>
+              {OBJEDNAVKY_UKONCENE ? (
+                <p class="ck-box-do ck-box-do--ukoncene">Příjem objednávek je ukončen.</p>
+              ) : (
+                <Fragment>
+                  <a class="btn btn-primary" href={ORDER_URL} data-predvolit={k.id === 'velka' ? 'velke' : 'male'} {...orderAttrs}>Objednat</a>
+                  {/* Uzávierka pod tlačidlom ako poznámka pod čiarou, bez roku a bez medzier v dátume (6.12.), aby sa zmestila na 1 riadok (Eva, 27. 11. 2026) */}
+                  <p class="ck-box-do">Objednávky přijímám do <strong>{OBJEDNAVKY_DO.replace(/\s*\d{4}$/, '').replace(/\s/g, '')}</strong> nebo do vyprodání.</p>
+                </Fragment>
+              )}
             </div>
           </div>
         ))}
@@ -181,8 +199,18 @@ const ogObrazok = await getImage({ src: heroImg, width: 1200, height: 630, fit: 
       </div>
     </section>
 
-    <!-- OBJEDNÁVKA -->
-    <!-- OBJEDNÁVKA + JAK TO FUNGUJE: na PC vedľa seba, na mobile pod sebou (Eva, 27. 11. 2026) -->
+    <!-- OBJEDNÁVKA + JAK TO FUNGUJE: na PC vedľa seba, na mobile pod sebou (Eva, 27. 11. 2026).
+         Pri ukončenom príjme objednávok je tu len oznámenie (odkazy #objednavka vedú sem). -->
+    {OBJEDNAVKY_UKONCENE ? (
+      <section class="container ck-sec-ostatne" id="objednavka">
+        <div class="ck-objednavka ck-objednavka--ukoncene">
+          <div class="eyebrow" style="color:var(--vermillion-tint)">Objednávka</div>
+          <h2 class="ck-h2">Příjem objednávek je <em>ukončen</em></h2>
+          <p class="ck-ukoncene-text">Děkuji všem, kteří si letos cukroví objednali. Termíny vyzvednutí a rozvozu najdete výše.</p>
+          <p class="ck-ukoncene-text">V případě potřeby mi napište na <a href="mailto:eva@evkapecie.cz">eva@evkapecie.cz</a>.</p>
+        </div>
+      </section>
+    ) : (
     <section class="container ck-sec-ostatne ck-obj-layout" id="objednavka">
       <div class="ck-objednavka">
         <div class="eyebrow" style="color:var(--vermillion-tint)">Objednávka</div>
@@ -370,7 +398,26 @@ const ogObrazok = await getImage({ src: heroImg, width: 1200, height: 630, fit: 
       </ol>
       </div>
     </section>
+    )}
 
+    <script is:inline>
+      // Info ikona na fotke krabičky: klik/ťuk otvorí a zavrie tooltip, klik inde ho zavrie.
+      const zavriInfo = () => document.querySelectorAll('.ck-info.is-open').forEach(i => {
+        i.classList.remove('is-open');
+        i.querySelector('.ck-info-btn').setAttribute('aria-expanded', 'false');
+      });
+      document.querySelectorAll('.ck-info-btn').forEach(b => b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const otvor = !b.parentElement.classList.contains('is-open');
+        zavriInfo();
+        if (otvor) { b.parentElement.classList.add('is-open'); b.setAttribute('aria-expanded', 'true'); }
+      }));
+      document.addEventListener('click', zavriInfo);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zavriInfo(); });
+    </script>
+
+    <!-- Skript formulára a voľných krabičiek: len keď sa prijímajú objednávky. -->
+    {!OBJEDNAVKY_UKONCENE && (
     <script define:vars={{ formConfig }}>
       const form = document.getElementById('ck-form');
       const kcFmt = (n) => n.toLocaleString('cs-CZ') + ' Kč';
@@ -524,20 +571,6 @@ const ogObrazok = await getImage({ src: heroImg, width: 1200, height: 630, fit: 
           spatNaKrok1();
         });
       });
-
-      // Info ikona na fotke krabičky: klik/ťuk otvorí a zavrie tooltip, klik inde ho zavrie.
-      const zavriInfo = () => document.querySelectorAll('.ck-info.is-open').forEach(i => {
-        i.classList.remove('is-open');
-        i.querySelector('.ck-info-btn').setAttribute('aria-expanded', 'false');
-      });
-      document.querySelectorAll('.ck-info-btn').forEach(b => b.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const otvor = !b.parentElement.classList.contains('is-open');
-        zavriInfo();
-        if (otvor) { b.parentElement.classList.add('is-open'); b.setAttribute('aria-expanded', 'true'); }
-      }));
-      document.addEventListener('click', zavriInfo);
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zavriInfo(); });
 
       // ---- Voľné krabičky živo zo sheetu (Eva, 27. 11. 2026) ----
       // Čeština: 1 krabička, 2-4 krabičky, 5+ krabiček (Eva, 27. 11. 2026).
@@ -710,6 +743,7 @@ const ogObrazok = await getImage({ src: heroImg, width: 1200, height: 630, fit: 
         }
       });
     </script>
+    )}
 
     <script>
       // QR Platba (český štandard SPD). Generuje sa priamo v prehliadači,

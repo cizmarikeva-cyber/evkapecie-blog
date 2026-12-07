@@ -77,8 +77,14 @@ export const TERMINY_VYZDVIHNUTIE = [
 export const TERMIN_ROZVOZ = { id: 'po21', text: 'Pondělí 21. 12. 2026, mezi 16:00 a 21:00' };
 export const ROZVOZ_POZNAMKA = 'Přesný čas upřesním e-mailem a SMS den předem.';
 
-// Do kedy sa dá objednať. Ukazuje sa v pruhu hore na stránke /cukrovi (Eva, 27. 11. 2026).
+// Do kedy sa dá objednať. Ukazuje sa pod tlačidlami „Objednat“ na stránke /cukrovi (Eva, 27. 11. 2026).
 export const OBJEDNAVKY_DO = '6. 12. 2026';
+
+// PRÍJEM OBJEDNÁVOK UKONČENÝ (Eva, 7. 12. 2026)
+// true  → na /cukrovi je hore pruh „Příjem objednávek … je ukončen“, karty krabičiek nemajú tlačidlo
+//         „Objednat“, formulár je nahradený oznámením. Termíny vyzdvihnutia a rozvozu ostávajú.
+// false → stránka prijíma objednávky ako predtým.
+export const OBJEDNAVKY_UKONCENE = true;
 
 // Texty na stránke /cukrovi sú v češtine (znenie od Evy, 18. 11. 2026).
 // obsah sa vypisuje ako HTML (<strong> = tučné množstvo).

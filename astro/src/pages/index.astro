@@ -3,10 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import RecipeCard from '../components/RecipeCard.astro';
 import { Image } from 'astro:assets';
 import { FEATURED, RECIPES } from '../data/recipes.js';
-import { SEZONA_CUKROVI } from '../data/cukrovi.js';
+import { SEZONA_CUKROVI, OBJEDNAVKY_UKONCENE } from '../data/cukrovi.js';
 import ebookZdarmaImg from '../assets/images/ebook-jedno-cesto-3-kolace.jpeg';
 import ebookPlatenyImg from '../assets/images/ebook-plateny/obalka-landing.jpg';
 import cukroviHeroImg from '../assets/images/cukrovi/velka-detail4.jpeg';
+// Hero s cukroví len v sezóne a kým sa prijímajú objednávky; inak hero s receptom (Eva, 7. 12. 2026).
+const heroCukrovi = SEZONA_CUKROVI && !OBJEDNAVKY_UKONCENE;
 
 const featuredRecipes = RECIPES.filter(r => r.featured);
 const popularRecipes = RECIPES.filter(r => r.popular);
@@ -24,7 +26,7 @@ const heroImgModule = heroImgKey ? imageModules[heroImgKey] : null;
 >
 
   <!-- HERO: CUKROVÍ (len v sezóne, prepína sa v data/cukrovi.js) -->
-  {SEZONA_CUKROVI && (
+  {heroCukrovi && (
   <section class="container hero">
     <div class="hero-inner">
       <div class="hero-text">
@@ -57,7 +59,7 @@ const heroImgModule = heroImgKey ? imageModules[heroImgKey] : null;
   )}
 
   <!-- HERO: NOVÝ RECEPT (mimo sezóny cukroví) -->
-  {!SEZONA_CUKROVI && (
+  {!heroCukrovi && (
   <section class="container hero">
     <div class="hero-inner">
       <div class="hero-text">

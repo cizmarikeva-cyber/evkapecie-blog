@@ -1829,3 +1829,19 @@ textarea.ck-input { resize: vertical; }
 .ck-box.is-vyprodano .ck-box-foto { filter: grayscale(.6); opacity: .7; }
 .ck-box.is-vyprodano .btn { background: var(--paper-line); color: var(--ink-mute); border-color: transparent; box-shadow: none; pointer-events: none; cursor: default; }
 .ck-box.is-vyprodano .ck-box-do { display: none; }
+
+/* Príjem objednávok ukončený (prepínač OBJEDNAVKY_UKONCENE, Eva 7. 12. 2026) */
+.ck-ukoncene-pruh {
+  padding: 11px 20px; background: var(--lekvar); color: var(--maslo);
+  font-family: var(--font-body); font-size: 14.5px; line-height: 1.4; text-align: center;
+}
+.ck-ukoncene-pruh strong { font-weight: 700; }
+.ck-box-do--ukoncene { margin-top: auto; font-size: 13.5px; font-weight: 600; color: var(--mak); }
+.ck-objednavka--ukoncene { gap: 10px; }
+.ck-ukoncene-text { margin: 0; max-width: 52ch; font-size: 17px; line-height: 1.55; color: rgba(250,244,236,0.85); }
+@media (max-width: 768px) {
+  .ck-ukoncene-pruh { font-size: 14px; padding: 10px 16px; }
+  .ck-objednavka--ukoncene { padding: 28px 24px; }
+}
+.ck-ukoncene-text a { color: var(--maslo); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ck-ukoncene-text a:hover { color: var(--vermillion-tint); }

@@ -1,6 +1,6 @@
 ---
 import { PREDAJCA } from '../data/predajca.js';
-import { SEZONA_CUKROVI } from '../data/cukrovi.js';
+import { SEZONA_CUKROVI, OBJEDNAVKY_UKONCENE } from '../data/cukrovi.js';
 
 export interface Props {
   title: string;
@@ -130,8 +130,9 @@ const canonical = new URL(pathname, 'https://evkapecie.cz').href;
     <a class={`nav-link${activeNav === 'about' ? ' active' : ''}`} href="/o-mne">O mne</a>
   </div>
 
-  <!-- Pruh cukroví (len v sezóne; nie na hlavnej stránke, tam je cukroví v hero, a nie na stránke cukroví) -->
-  {SEZONA_CUKROVI && activeNav !== 'cukrovi' && activeNav !== 'home' && (
+  <!-- Pruh cukroví (len v sezóne; nie na hlavnej stránke, tam je cukroví v hero, a nie na stránke cukroví).
+       Po ukončení príjmu objednávok sa neukazuje (OBJEDNAVKY_UKONCENE, Eva 7. 12. 2026). -->
+  {SEZONA_CUKROVI && !OBJEDNAVKY_UKONCENE && activeNav !== 'cukrovi' && activeNav !== 'home' && (
     <a class="cukrovi-strip" href="/cukrovi">
       <span>Objednaj si <strong>vianočnú krabičku cukroví</strong></span>
       <span class="arrow" aria-hidden="true">→</span>
